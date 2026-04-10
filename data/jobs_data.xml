@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="job_maire" model="hr.job">
+            <field name="name">Maire</field>
+            <field name="portal_role_key">maire</field>
+            <field name="department_id" ref="commune_portal.dept_direction" />
+        </record>
+
+        <record id="job_adjoint_maire" model="hr.job">
+            <field name="name">Adjoint au Maire</field>
+            <field name="portal_role_key">adjoint_maire</field>
+            <field name="department_id" ref="commune_portal.dept_direction" />
+        </record>
+
+        <record id="job_secretaire_general" model="hr.job">
+            <field name="name">Secrétaire Général</field>
+            <field name="portal_role_key">secretaire_general</field>
+            <field name="department_id" ref="commune_portal.dept_administration" />
+        </record>
+
+        <record id="job_chef_cabinet" model="hr.job">
+            <field name="name">Chef de Cabinet</field>
+            <field name="portal_role_key">chef_cabinet</field>
+            <field name="department_id" ref="commune_portal.dept_direction" />
+        </record>
+
+        <record id="job_chef_service_administratif" model="hr.job">
+            <field name="name">Chef de Service Administratif</field>
+            <field name="portal_role_key">chef_service_administratif</field>
+            <field name="department_id" ref="commune_portal.dept_administration" />
+        </record>
+
+        <record id="job_agent_administratif" model="hr.job">
+            <field name="name">Agent Administratif</field>
+            <field name="portal_role_key">agent_administratif</field>
+            <field name="department_id" ref="commune_portal.dept_administration" />
+        </record>
+
+        <record id="job_responsable_affaires_juridiques" model="hr.job">
+            <field name="name">Responsable Affaires Juridiques</field>
+            <field name="portal_role_key">responsable_affaires_juridiques</field>
+            <field name="department_id" ref="commune_portal.dept_juridique" />
+        </record>
+
+        <record id="job_responsable_ressources_humaines" model="hr.job">
+            <field name="name">Responsable Ressources Humaines</field>
+            <field name="portal_role_key">responsable_ressources_humaines</field>
+            <field name="department_id" ref="commune_portal.dept_rh" />
+        </record>
+
+        <record id="job_chef_service_financier" model="hr.job">
+            <field name="name">Chef de Service Financier</field>
+            <field name="portal_role_key">chef_service_financier</field>
+            <field name="department_id" ref="commune_portal.dept_finance" />
+        </record>
+
+        <record id="job_comptable" model="hr.job">
+            <field name="name">Comptable</field>
+            <field name="portal_role_key">comptable</field>
+            <field name="department_id" ref="commune_portal.dept_comptabilite" />
+        </record>
+
+        <record id="job_tresorier" model="hr.job">
+            <field name="name">Trésorier</field>
+            <field name="portal_role_key">tresorier</field>
+            <field name="department_id" ref="commune_portal.dept_finance" />
+        </record>
+
+        <record id="job_responsable_budget" model="hr.job">
+            <field name="name">Responsable Budget</field>
+            <field name="portal_role_key">responsable_budget</field>
+            <field name="department_id" ref="commune_portal.dept_budget" />
+        </record>
+
+        <record id="job_chef_service_technique" model="hr.job">
+            <field name="name">Chef de Service Technique</field>
+            <field name="portal_role_key">chef_service_technique</field>
+            <field name="department_id" ref="commune_portal.dept_technique" />
+        </record>
+
+        <record id="job_ingenieur" model="hr.job">
+            <field name="name">Ingénieur</field>
+            <field name="portal_role_key">ingenieur</field>
+            <field name="department_id" ref="commune_portal.dept_technique" />
+        </record>
+
+        <record id="job_technicien_superieur" model="hr.job">
+            <field name="name">Technicien Supérieur</field>
+            <field name="portal_role_key">technicien_superieur</field>
+            <field name="department_id" ref="commune_portal.dept_technique" />
+        </record>
+
+        <record id="job_technicien" model="hr.job">
+            <field name="name">Technicien</field>
+            <field name="portal_role_key">technicien</field>
+            <field name="department_id" ref="commune_portal.dept_technique" />
+        </record>
+
+        <record id="job_agent_technique" model="hr.job">
+            <field name="name">Agent Technique</field>
+            <field name="portal_role_key">agent_technique</field>
+            <field name="department_id" ref="commune_portal.dept_technique" />
+        </record>
+
+        <record id="job_chef_service_urbanisme" model="hr.job">
+            <field name="name">Chef de Service Urbanisme</field>
+            <field name="portal_role_key">chef_service_urbanisme</field>
+            <field name="department_id" ref="commune_portal.dept_urbanisme" />
+        </record>
+
+        <record id="job_architecte" model="hr.job">
+            <field name="name">Architecte</field>
+            <field name="portal_role_key">architecte</field>
+            <field name="department_id" ref="commune_portal.dept_urbanisme" />
+        </record>
+
+        <record id="job_urbaniste" model="hr.job">
+            <field name="name">Urbaniste</field>
+            <field name="portal_role_key">urbaniste</field>
+            <field name="department_id" ref="commune_portal.dept_urbanisme" />
+        </record>
+
+        <record id="job_responsable_amenagement" model="hr.job">
+            <field name="name">Responsable Aménagement du Territoire</field>
+            <field name="portal_role_key">responsable_amenagement</field>
+            <field name="department_id" ref="commune_portal.dept_urbanisme" />
+        </record>
+
+        <record id="job_chef_service_social" model="hr.job">
+            <field name="name">Chef de Service Social</field>
+            <field name="portal_role_key">chef_service_social</field>
+            <field name="department_id" ref="commune_portal.dept_social" />
+        </record>
+
+        <record id="job_assistant_social" model="hr.job">
+            <field name="name">Assistant Social</field>
+            <field name="portal_role_key">assistant_social</field>
+            <field name="department_id" ref="commune_portal.dept_social" />
+        </record>
+
+        <record id="job_chef_service_culturel" model="hr.job">
+            <field name="name">Chef de Service Culturel</field>
+            <field name="portal_role_key">chef_service_culturel</field>
+            <field name="department_id" ref="commune_portal.dept_culture" />
+        </record>
+
+        <record id="job_animateur_culturel" model="hr.job">
+            <field name="name">Animateur Culturel</field>
+            <field name="portal_role_key">animateur_culturel</field>
+            <field name="department_id" ref="commune_portal.dept_culture" />
+        </record>
+
+        <record id="job_chef_service_environnement" model="hr.job">
+            <field name="name">Chef de Service Environnement</field>
+            <field name="portal_role_key">chef_service_environnement</field>
+            <field name="department_id" ref="commune_portal.dept_environnement" />
+        </record>
+
+        <record id="job_responsable_proprete" model="hr.job">
+            <field name="name">Responsable Propreté</field>
+            <field name="portal_role_key">responsable_proprete</field>
+            <field name="department_id" ref="commune_portal.dept_environnement" />
+        </record>
+
+        <record id="job_agent_environnement" model="hr.job">
+            <field name="name">Agent Environnement</field>
+            <field name="portal_role_key">agent_environnement</field>
+            <field name="department_id" ref="commune_portal.dept_environnement" />
+        </record>
+
+        <record id="job_chef_service_voirie" model="hr.job">
+            <field name="name">Chef de Service Voirie</field>
+            <field name="portal_role_key">chef_service_voirie</field>
+            <field name="department_id" ref="commune_portal.dept_voirie" />
+        </record>
+
+        <record id="job_chef_service_travaux" model="hr.job">
+            <field name="name">Chef de Service Travaux</field>
+            <field name="portal_role_key">chef_service_travaux</field>
+            <field name="department_id" ref="commune_portal.dept_travaux" />
+        </record>
+
+        <record id="job_conducteur_travaux" model="hr.job">
+            <field name="name">Conducteur de Travaux</field>
+            <field name="portal_role_key">conducteur_travaux</field>
+            <field name="department_id" ref="commune_portal.dept_travaux" />
+        </record>
+
+        <record id="job_agent_voirie" model="hr.job">
+            <field name="name">Agent Voirie</field>
+            <field name="portal_role_key">agent_voirie</field>
+            <field name="department_id" ref="commune_portal.dept_voirie" />
+        </record>
+
+        <record id="job_chef_service_eau" model="hr.job">
+            <field name="name">Chef de Service Eau et Assainissement</field>
+            <field name="portal_role_key">chef_service_eau</field>
+            <field name="department_id" ref="commune_portal.dept_eau" />
+        </record>
+
+        <record id="job_technicien_eau" model="hr.job">
+            <field name="name">Technicien Eau</field>
+            <field name="portal_role_key">technicien_eau</field>
+            <field name="department_id" ref="commune_portal.dept_eau" />
+        </record>
+
+        <record id="job_agent_eau" model="hr.job">
+            <field name="name">Agent Eau</field>
+            <field name="portal_role_key">agent_eau</field>
+            <field name="department_id" ref="commune_portal.dept_eau" />
+        </record>
+
+        <record id="job_chef_service_marches" model="hr.job">
+            <field name="name">Chef de Service Marchés Publics</field>
+            <field name="portal_role_key">chef_service_marches</field>
+            <field name="department_id" ref="commune_portal.dept_marches_publics" />
+        </record>
+
+        <record id="job_responsable_approvisionnement" model="hr.job">
+            <field name="name">Responsable Approvisionnement</field>
+            <field name="portal_role_key">responsable_approvisionnement</field>
+            <field name="department_id" ref="commune_portal.dept_marches_publics" />
+        </record>
+
+        <record id="job_responsable_secteur" model="hr.job">
+            <field name="name">Responsable de Secteur</field>
+            <field name="portal_role_key">responsable_secteur</field>
+            <field name="department_id" ref="commune_portal.dept_proximite" />
+        </record>
+
+        <record id="job_chef_quartier" model="hr.job">
+            <field name="name">Chef de Quartier</field>
+            <field name="portal_role_key">chef_quartier</field>
+            <field name="department_id" ref="commune_portal.dept_proximite" />
+        </record>
+
+        <record id="job_delegue_municipal" model="hr.job">
+            <field name="name">Délégué Municipal</field>
+            <field name="portal_role_key">delegue_municipal</field>
+            <field name="department_id" ref="commune_portal.dept_proximite" />
+        </record>
+
+        <record id="job_chef_securite" model="hr.job">
+            <field name="name">Chef de Sécurité</field>
+            <field name="portal_role_key">chef_securite</field>
+            <field name="department_id" ref="commune_portal.dept_securite" />
+        </record>
+
+        <record id="job_gardien" model="hr.job">
+            <field name="name">Gardien</field>
+            <field name="portal_role_key">gardien</field>
+            <field name="department_id" ref="commune_portal.dept_securite" />
+        </record>
+
+        <record id="job_agent_securite" model="hr.job">
+            <field name="name">Agent de Sécurité</field>
+            <field name="portal_role_key">agent_securite</field>
+            <field name="department_id" ref="commune_portal.dept_securite" />
+        </record>
+
+        <record id="job_chef_service_transport" model="hr.job">
+            <field name="name">Chef de Service Transport</field>
+            <field name="portal_role_key">chef_service_transport</field>
+            <field name="department_id" ref="commune_portal.dept_transport" />
+        </record>
+
+        <record id="job_chauffeur" model="hr.job">
+            <field name="name">Chauffeur</field>
+            <field name="portal_role_key">chauffeur</field>
+            <field name="department_id" ref="commune_portal.dept_transport" />
+        </record>
+
+        <record id="job_membre_conseil" model="hr.job">
+            <field name="name">Membre du Conseil Municipal</field>
+            <field name="portal_role_key">membre_conseil</field>
+            <field name="department_id" ref="commune_portal.dept_direction" />
+        </record>
+
+        <record id="job_autre" model="hr.job">
+            <field name="name">Autre (préciser)</field>
+            <field name="portal_role_key">autre</field>
+        </record>
+    </data>
+</odoo>

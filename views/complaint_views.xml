@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ==================== SEARCH VIEW ==================== -->
+        <record id="view_commune_complaint_search" model="ir.ui.view">
+            <field name="name">commune.complaint.search</field>
+            <field name="model">commune.complaint</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher une plainte">
+                    <field name="name" />
+                    <field name="citizen_name" />
+                    <field name="subject" />
+                    <field name="category" />
+                    <field name="state" />
+                    <field name="assigned_to" />
+                    <filter string="Mes Plaintes" name="my_complaints"
+                        domain="[('user_id', '=', uid)]" />
+                    <filter string="Non Assignées" name="unassigned"
+                        domain="[('assigned_to', '=', False)]" />
+                    <filter string="En Traitement" name="in_progress"
+                        domain="[('state', '=', 'in_progress')]" />
+                    <filter string="Résolues" name="resolved"
+                        domain="[('state', '=', 'resolved')]" />
+
+                    <filter string="Catégorie" name="group_category"
+                        context="{'group_by': 'category'}" />
+                    <filter string="Statut" name="group_state" context="{'group_by': 'state'}" />
+                    <filter string="Assigné à" name="group_assigned"
+                        context="{'group_by': 'assigned_to'}" />
+                    <filter string="Date" name="group_date"
+                        context="{'group_by': 'create_date:month'}" />
+
+                </search>
+            </field>
+        </record>
+
+        <!-- ==================== ACTION ==================== -->
+        <record id="action_commune_complaint" model="ir.actions.act_window">
+            <field name="name">Plaintes &amp; Réclamations</field>
+            <field name="res_model">commune.complaint</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_commune_complaint_search" />
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Aucune plainte enregistrée
+                </p>
+                <p>
+                    Les plaintes soumises par les citoyens apparaîtront ici.
+                </p>
+            </field>
+        </record>
+
+        <!-- ==================== LIST VIEW ==================== -->
+        <record id="view_commune_complaint_list" model="ir.ui.view">
+            <field name="name">commune.complaint.list</field>
+            <field name="model">commune.complaint</field>
+            <field name="arch" type="xml">
+                <list string="Plaintes &amp; Réclamations" sample="1">
+                    <field name="name" optional="show" />
+                    <field name="create_date" optional="hide" />
+                    <field name="user_id" optional="hide" />
+                    <field name="citizen_name" />
+                    <field name="citizen_phone" optional="hide" />
+                    <field name="category" />
+                    <field name="subject" />
+                    <field name="state" widget="badge"
+                        decoration-info="state=='draft'"
+                        decoration-warning="state=='submitted' or state=='received'"
+                        decoration-primary="state=='in_progress'"
+                        decoration-success="state=='resolved'"
+                        decoration-danger="state=='rejected'" />
+                    <field name="assigned_to" optional="show" />
+                    <field name="resolution_date" optional="show" />
+                </list>
+            </field>
+        </record>
+
+        <!-- ==================== FORM VIEW ==================== -->
+        <record id="view_commune_complaint_form" model="ir.ui.view">
+            <field name="name">commune.complaint.form</field>
+            <field name="model">commune.complaint</field>
+            <field name="arch" type="xml">
+                <form string="Plainte / Réclamation">
+                    <header>
+                        <button name="action_receive" string="Recevoir" type="object"
+                            class="btn-primary" invisible="state != 'submitted'" />
+
+                        <button name="action_start" string="Démarrer Traitement" type="object"
+                            class="btn-primary" invisible="state != 'received'" />
+
+                        <button name="action_resolve" string="Résoudre" type="object"
+                            class="btn-success" invisible="state != 'in_progress'" />
+
+                        <button name="action_reject" string="Rejeter" type="object"
+                            class="btn-danger"
+                            invisible="state not in ('submitted', 'received', 'in_progress')" />
+
+                        <!-- Bouton Annuler ajouté -->
+                        <button name="action_cancel" string="Annuler" type="object"
+                            class="btn-warning"
+                            invisible="state not in ( 'submitted', 'received', 'in_progress')" />
+
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="submitted,received,in_progress,resolved,cancelled" />
+                    </header>
+                    <sheet>
+
+                        <div class="oe_title">
+                            <label for="name" />
+                            <h1>
+                                <field name="name" readonly="1" />
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="user_id" readonly="1" />
+                                <field name="citizen_name" readonly="1" />
+                                <field name="citizen_phone" readonly="1" />
+                                <field name="citizen_email" readonly="1" />
+                            </group>
+                            <group>
+                                <field name="category" />
+                                <field name="location" />
+                                <field name="create_date" readonly="1" />
+                                <field name="submitted_date" readonly="1" />
+                            </group>
+                        </group>
+                        <group>
+                            <field name="subject" />
+                            <field name="description" />
+                        </group>
+                        <group string="Traitement">
+                            <group>
+                                <field name="assigned_to" />
+                                <field name="received_date" readonly="1" />
+                                <field name="started_date" readonly="1" />
+                            </group>
+                            <group string="Historique">
+                                <field name="state_changed_by" readonly="1" />
+                                <field name="state_changed_date" readonly="1" />
+                            </group>
+                        </group>
+                        <group string="Réponse">
+                            <field name="response" />
+                            <field name="response_date" readonly="1" />
+                            <field name="resolution_date" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="attachment_ids" widget="many2many_binary" />
+                        </group>
+
+                    </sheet>
+                    <!-- Chatter Integration  -->
+                    <chatter />
+                </form>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend res.users form to add Portal User Management -->
+    <record id="res_users_form_portal_extend" model="ir.ui.view">
+        <field name="name">res.users.form.portal.extend</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form" />
+        <field name="arch" type="xml">
+
+            <!-- Add Portal Tab before Access Rights -->
+            <xpath expr="//page[@name='access_rights']" position="before">
+                <page string="Portal Information" name="portal_info">
+                    <group>
+                        <group string="User Type">
+                            <field name="portal_user_type" widget="radio" />
+                        </group>
+                    </group>
+
+                    <!-- Dynamic sections based on user type -->
+                    <notebook>
+                        <page string="Citizen Details" name="citizen_details">
+                            <group>
+                                <group string="Personal Information">
+                                    <field name="citizen_cin" />
+                                    <field name="citizen_phone" />
+                                </group>
+                                <group string="Location">
+                                    <field name="citizen_governorate" />
+                                    <field name="citizen_delegation" />
+                                    <field name="citizen_address" colspan="2" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Association Details" name="association_details">
+                            <group>
+                                <group string="Organization">
+                                    <field name="association_name" />
+                                    <field name="association_matricule" />
+                                    <field name="association_domain" />
+                                </group>
+                                <group string="Legal">
+                                    <field name="association_authorization_number" />
+                                    <field name="association_authorization_date" />
+                                </group>
+                                <group string="Contacts">
+                                    <field name="association_president" />
+                                    <field name="association_president_phone" />
+                                    <field name="association_interlocutor" />
+                                    <field name="association_interlocutor_function" />
+                                    <field name="association_members_count" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Partner Details" name="partner_details">
+                            <group>
+                                <group string="Institution">
+                                    <field name="partner_institution" />
+                                    <field name="partner_department" />
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Agent Details" name="agent_details">
+                            <group>
+                                <group string="Employment">
+
+                                    <field name="agent_department" />
+                                    <field name="agent_job_id"
+                                        domain="[('portal_role_key', '!=', False)]" />
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+
+                </page>
+            </xpath>
+
+            <!-- Enhance Access Rights tab with better group organization -->
+            <xpath expr="//page[@name='access_rights']" position="attributes">
+                <attribute name="string">Access Rights &amp; Groups</attribute>
+            </xpath>
+
+            <xpath expr="//page[@name='access_rights']/group" position="before">
+                <group string="Portal Groups" colspan="4">
+                    <field name="group_ids" widget="many2many" nolabel="1" colspan="4">
+                        <list>
+                            <field name="name" />
+                            <field name="privilege_id" />
+                        </list>
+                    </field>
+                </group>
+                <separator string="System Access Rights" colspan="4" />
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

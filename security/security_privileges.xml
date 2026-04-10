@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Portal Users - External users accessing the portal -->
+        <record id="privilege_portal_users" model="res.groups.privilege">
+            <field name="name">Portal Users</field>
+            <field name="category_id" ref="module_category_commune_portal" />
+        </record>
+
+        <!-- Employees - Internal municipal staff -->
+        <record id="privilege_employees" model="res.groups.privilege">
+            <field name="name">Employees</field>
+            <field name="category_id" ref="module_category_commune_portal" />
+        </record>
+
+        <!-- Website - Content management and publishing -->
+        <record id="privilege_website" model="res.groups.privilege">
+            <field name="name">Website</field>
+            <field name="category_id" ref="module_category_commune_portal" />
+        </record>
+
+        <!-- Contact - Directory and contact management -->
+        <record id="privilege_contact" model="res.groups.privilege">
+            <field name="name">Contact</field>
+            <field name="category_id" ref="module_category_commune_portal" />
+        </record>
+
+        <!-- Administration - System and portal administration -->
+        <record id="privilege_administration" model="res.groups.privilege">
+            <field name="name">Administration</field>
+            <field name="category_id" ref="module_category_commune_portal" />
+        </record>
+    </data>
+</odoo>

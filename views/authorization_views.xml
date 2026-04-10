@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ==================== SEARCH VIEW ==================== -->
+        <record id="view_commune_authorization_search" model="ir.ui.view">
+            <field name="name">commune.authorization.search</field>
+            <field name="model">commune.authorization</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher une autorisation">
+                    <field name="name" />
+                    <field name="user_id" />
+                    <field name="property_address" />
+                    <field name="authorization_type" />
+                    <field name="state" />
+                    <filter string="En Attente" name="pending"
+                        domain="[('state', 'in', ['submitted', 'received'])]" />
+                    <filter string="En Commission" name="commission"
+                        domain="[('state', '=', 'commission_review')]" />
+                    <filter string="Approuvées" name="approved"
+                        domain="[('state', '=', 'approved')]" />
+
+                    <filter string="Type" name="group_type"
+                        context="{'group_by': 'authorization_type'}" />
+                    <filter string="Statut" name="group_state" context="{'group_by': 'state'}" />
+                    <filter string="Date" name="group_date"
+                        context="{'group_by': 'create_date:month'}" />
+
+                </search>
+            </field>
+        </record>
+
+        <!-- ==================== ACTION ==================== -->
+        <record id="action_commune_authorization" model="ir.actions.act_window">
+            <field name="name">Autorisations de Bâtir</field>
+            <field name="res_model">commune.authorization</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_commune_authorization_search" />
+        </record>
+
+        <!-- ==================== LIST VIEW ==================== -->
+        <record id="view_commune_authorization_list" model="ir.ui.view">
+            <field name="name">commune.authorization.list</field>
+            <field name="model">commune.authorization</field>
+            <field name="arch" type="xml">
+                <list string="Autorisations de Bâtir" sample="1">
+                    <field name="name" optional="show" />
+                    <field name="create_date" optional="show" />
+                    <field name="user_id" optional="hide" />
+                    <field name="authorization_type" />
+                    <field name="property_address" optional="hide" />
+                    <field name="property_area" optional="hide" />
+                    <field name="state" widget="badge"
+                        decoration-info="state=='draft'"
+                        decoration-warning="state=='submitted' or state=='received'"
+                        decoration-primary="state=='commission_review'"
+                        decoration-success="state=='approved'"
+                        decoration-danger="state=='rejected'" />
+                    <field name="commission_date" optional="show" />
+                    <field name="response_date" optional="hide" />
+                </list>
+            </field>
+        </record>
+
+        <!-- ==================== FORM VIEW ==================== -->
+        <record id="view_commune_authorization_form" model="ir.ui.view">
+            <field name="name">commune.authorization.form</field>
+            <field name="model">commune.authorization</field>
+            <field name="arch" type="xml">
+                <form string="Autorisation de Bâtir">
+                    <header>
+                        <button name="action_receive" string="Recevoir" type="object"
+                            class="btn-primary" invisible="state != 'submitted'" />
+
+                        <button name="action_send_to_commission" string="Envoyer en Commission"
+                            type="object"
+                            class="btn-info" invisible="state != 'received'" />
+
+                        <button name="action_approve" string="Approuver" type="object"
+                            class="btn-success" invisible="state != 'commission_review'" />
+
+                        <button name="action_reject" string="Rejeter" type="object"
+                            class="btn-danger"
+                            invisible="state not in ('submitted', 'received', 'commission_review')" />
+
+                        <!-- Bouton Annuler ajouté -->
+                        <button name="action_cancel" string="Annuler" type="object"
+                            class="btn-warning"
+                            invisible="state not in ('draft', 'submitted', 'received', 'commission_review')" />
+
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="submitted,received,commission_review,approved,cancelled" />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" />
+                            <h1>
+                                <field name="name" readonly="1" />
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="user_id" readonly="1" />
+                                <field name="authorization_type" />
+                                <field name="create_date" readonly="1" />
+                                <field name="submitted_date" readonly="1" />
+                            </group>
+                            <group>
+                                <field name="property_address" />
+                                <field name="property_area" />
+                                <field name="property_type" />
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Traitement">
+                                <field name="commission_date" />
+                                <field name="reviewed_date" readonly="1" />
+                                <field name="approved_date" readonly="1" />
+                            </group>
+                            <group string="Historique des Changements">
+                                <field name="state_changed_by" readonly="1" />
+                                <field name="state_changed_date" readonly="1" />
+                            </group>
+                        </group>
+                        <group string="Réponse">
+                            <field name="response" />
+                            <field name="response_date" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="attachment_ids" widget="many2many_binary" />
+                        </group>
+
+                    </sheet>
+                    <chatter />
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

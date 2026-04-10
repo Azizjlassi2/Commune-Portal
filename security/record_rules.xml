@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!--
+        AMÉLIORATION #2: RECORD RULES POUR ISOLATION DES DONNÉES PAR DÉPARTEMENT
+        
+        Ce fichier implémente les record rules pour garantir l'isolement complet
+        des données opérationnelles par département. Chaque agent opérationnel ne voit
+        que les dossiers assignés à son département.
+        -->
+
+        <!-- ========================= PLAINTE / RÉCLAMATION ========================= -->
+
+        <!-- Agents opérationnels: voient SEULEMENT plaintes de leur département -->
+        <record id="rule_complaint_agent_department" model="ir.rule">
+            <field name="name">Plainte - Restriction par département (Agent)</field>
+            <field name="model_id" ref="commune_portal.model_commune_complaint" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_agent_operational'))]" />
+            <field name="domain_force">[('assigned_department_id', '=', user.agent_department.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- Admin commune: voient TOUS les dossiers -->
+        <record id="rule_complaint_admin_commune" model="ir.rule">
+            <field name="name">Plainte - Admin Commune accès total</field>
+            <field name="model_id" ref="commune_portal.model_commune_complaint" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_admin_commune'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <!-- Conseil municipal: voient TOUS les dossiers (audit) -->
+        <record id="rule_complaint_conseil" model="ir.rule">
+            <field name="name">Plainte - Conseil Municipal (audit)</field>
+            <field name="model_id" ref="commune_portal.model_commune_complaint" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_agent_conseil'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- Citoyens: voient SEULEMENT leurs propres plaintes -->
+        <record id="rule_complaint_citizen" model="ir.rule">
+            <field name="name">Plainte - Citoyen (propre dossier)</field>
+            <field name="model_id" ref="commune_portal.model_commune_complaint" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_portail_citoyen'))]" />
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- ========================= AUTORISATION DE BÂTIR ========================= -->
+
+        <!-- Agents opérationnels: voient SEULEMENT autorisations de leur département -->
+        <record id="rule_authorization_agent_department" model="ir.rule">
+            <field name="name">Autorisation - Restriction par département (Agent)</field>
+            <field name="model_id" ref="commune_portal.model_commune_authorization" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_agent_operational'))]" />
+            <field name="domain_force">[('assigned_department_id', '=', user.agent_department.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- Admin commune: voient TOUTES les autorisations -->
+        <record id="rule_authorization_admin_commune" model="ir.rule">
+            <field name="name">Autorisation - Admin Commune accès total</field>
+            <field name="model_id" ref="commune_portal.model_commune_authorization" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_admin_commune'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <!-- Conseil municipal: voient TOUTES les autorisations (audit) -->
+        <record id="rule_authorization_conseil" model="ir.rule">
+            <field name="name">Autorisation - Conseil Municipal (audit)</field>
+            <field name="model_id" ref="commune_portal.model_commune_authorization" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_agent_conseil'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- Citoyens: voient SEULEMENT leurs autorisations -->
+        <record id="rule_authorization_citizen" model="ir.rule">
+            <field name="name">Autorisation - Citoyen (propre dossier)</field>
+            <field name="model_id" ref="commune_portal.model_commune_authorization" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_portail_citoyen'))]" />
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- ========================= RÉSERVATION ========================= -->
+
+        <!-- Agents opérationnels: voient SEULEMENT réservations de leur département -->
+        <record id="rule_reservation_agent_department" model="ir.rule">
+            <field name="name">Réservation - Restriction par département (Agent)</field>
+            <field name="model_id" ref="commune_portal.model_commune_reservation" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_agent_operational'))]" />
+            <field name="domain_force">[('assigned_department_id', '=', user.agent_department.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- Admin commune: voient TOUTES les réservations -->
+        <record id="rule_reservation_admin_commune" model="ir.rule">
+            <field name="name">Réservation - Admin Commune accès total</field>
+            <field name="model_id" ref="commune_portal.model_commune_reservation" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_admin_commune'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <!-- Citoyens: voient SEULEMENT leurs réservations -->
+        <record id="rule_reservation_citizen" model="ir.rule">
+            <field name="name">Réservation - Citoyen (propre dossier)</field>
+            <field name="model_id" ref="commune_portal.model_commune_reservation" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_portail_citoyen'))]" />
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- ========================= DEMANDE D'INFORMATION ========================= -->
+
+        <!-- Agents opérationnels: voient SEULEMENT demandes de leur département -->
+        <record id="rule_information_request_agent_department" model="ir.rule">
+            <field name="name">Demande Info - Restriction par département (Agent)</field>
+            <field name="model_id" ref="commune_portal.model_commune_information_request" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_agent_operational'))]" />
+            <field name="domain_force">[('assigned_department_id', '=', user.agent_department.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- Admin commune: voient TOUTES les demandes -->
+        <record id="rule_information_request_admin_commune" model="ir.rule">
+            <field name="name">Demande Info - Admin Commune accès total</field>
+            <field name="model_id" ref="commune_portal.model_commune_information_request" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_admin_commune'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <!-- Citoyens: voient SEULEMENT leurs demandes -->
+        <record id="rule_information_request_citizen" model="ir.rule">
+            <field name="name">Demande Info - Citoyen (propre dossier)</field>
+            <field name="model_id" ref="commune_portal.model_commune_information_request" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_portail_citoyen'))]" />
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- ========================= DEMANDE ASSOCIATION ========================= -->
+
+        <!-- Agents opérationnels: voient SEULEMENT demandes association de leur département -->
+        <record id="rule_association_request_agent_department" model="ir.rule">
+            <field name="name">Demande Assoc - Restriction par département (Agent)</field>
+            <field name="model_id" ref="commune_portal.model_commune_association_request" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_agent_operational'))]" />
+            <field name="domain_force">[('assigned_department_id', '=', user.agent_department.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- Admin commune: voient TOUTES les demandes -->
+        <record id="rule_association_request_admin_commune" model="ir.rule">
+            <field name="name">Demande Assoc - Admin Commune accès total</field>
+            <field name="model_id" ref="commune_portal.model_commune_association_request" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_admin_commune'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <!-- Associations: voient SEULEMENT leurs propres demandes -->
+        <record id="rule_association_request_association" model="ir.rule">
+            <field name="name">Demande Assoc - Association (propre dossier)</field>
+            <field name="model_id" ref="commune_portal.model_commune_association_request" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_portail_association'))]" />
+            <field name="domain_force">[('user_id', '=', user.id)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- ========================= BUDGET (ISOLÉ) ========================= -->
+
+        <!-- Budget: SEULEMENT gestionnaire budget peut accéder -->
+        <record id="rule_budget_manager_only" model="ir.rule">
+            <field name="name">Budget - Gestionnaire Budget uniquement</field>
+            <field name="model_id" ref="commune_portal.model_commune_budget" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_agent_gestion_budget'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- Conseil: budget en lecture seule (audit) -->
+        <record id="rule_budget_conseil_read_only" model="ir.rule">
+            <field name="name">Budget - Conseil Municipal (lecture seule audit)</field>
+            <field name="model_id" ref="commune_portal.model_commune_budget" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_agent_conseil'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">0</field>
+            <field name="perm_create">0</field>
+            <field name="perm_unlink">0</field>
+        </record>
+
+        <!-- Admin commune: accès total au budget -->
+        <record id="rule_budget_admin_commune" model="ir.rule">
+            <field name="name">Budget - Admin Commune accès total</field>
+            <field name="model_id" ref="commune_portal.model_commune_budget" />
+            <field name="groups" eval="[(4, ref('commune_portal.group_admin_commune'))]" />
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="perm_read">1</field>
+            <field name="perm_write">1</field>
+            <field name="perm_create">1</field>
+            <field name="perm_unlink">1</field>
+        </record>
+
+        <!--
+        NOTE IMPORTANTE:
+        
+        - Les agents opérationnels spécialisés héritent des rules de group_agent_operational
+        - Les rules appliquent le filtrage sur assigned_department_id
+        - Pas de création directe par agents (create=0)
+        - Admin commune peut modifier l'assignment des dossiers
+        - Conseil peut auditer (lecture seule)
+        - Budget est complètement isolé du flux opérationnel
+        
+        Pour le fonctionnement optimal, s'assurer que:
+        1. Chaque dossier créé a assigned_department_id rempli (auto-fill via onchange)
+        2. user.agent_department est défini pour les agents
+        3. Les tests de sécurité validant l'isolation sont en place
+        -->
+
+    </data>
+</odoo>

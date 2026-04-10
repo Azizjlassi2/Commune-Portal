@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Départements municipaux de base -->
+        <record id="dept_direction" model="hr.department">
+            <field name="name">Direction</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_administration" model="hr.department">
+            <field name="name">Administration</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_juridique" model="hr.department">
+            <field name="name">Juridique</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_rh" model="hr.department">
+            <field name="name">Ressources Humaines</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_finance" model="hr.department">
+            <field name="name">Finance</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_comptabilite" model="hr.department">
+            <field name="name">Comptabilité</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_budget" model="hr.department">
+            <field name="name">Budget</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_technique" model="hr.department">
+            <field name="name">Technique</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_urbanisme" model="hr.department">
+            <field name="name">Urbanisme</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_social" model="hr.department">
+            <field name="name">Social</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_culture" model="hr.department">
+            <field name="name">Culture</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_environnement" model="hr.department">
+            <field name="name">Environnement</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_voirie" model="hr.department">
+            <field name="name">Voirie</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_travaux" model="hr.department">
+            <field name="name">Travaux</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_eau" model="hr.department">
+            <field name="name">Eau et Assainissement</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_marches_publics" model="hr.department">
+            <field name="name">Marchés Publics</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_proximite" model="hr.department">
+            <field name="name">Proximité</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_securite" model="hr.department">
+            <field name="name">Sécurité</field>
+            <field name="active">True</field>
+        </record>
+
+        <record id="dept_transport" model="hr.department">
+            <field name="name">Transport</field>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

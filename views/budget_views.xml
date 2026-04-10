@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ==================== SEARCH VIEW ==================== -->
+        <record id="view_commune_budget_search" model="ir.ui.view">
+            <field name="name">commune.budget.search</field>
+            <field name="model">commune.budget</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher un budget">
+                    <field name="name" />
+                    <field name="year" />
+                    <field name="budget_type" />
+
+
+                    <filter string="Année" name="group_year" context="{'group_by': 'year'}" />
+                    <filter string="Type" name="group_type"
+                        context="{'group_by': 'budget_type'}" />
+
+                </search>
+            </field>
+        </record>
+
+        <!-- ==================== ACTION ==================== -->
+        <record id="action_commune_budget" model="ir.actions.act_window">
+            <field name="name">Budgets Communaux</field>
+            <field name="res_model">commune.budget</field>
+            <field name="view_mode">list,form,pivot,graph</field>
+            <field name="search_view_id" ref="view_commune_budget_search" />
+        </record>
+
+        <!-- ==================== LIST VIEW ==================== -->
+        <record id="view_commune_budget_list" model="ir.ui.view">
+            <field name="name">commune.budget.list</field>
+            <field name="model">commune.budget</field>
+            <field name="arch" type="xml">
+                <list string="Budgets Communaux" sample="1">
+                    <field name="name" optional="hide" />
+                    <field name="year" />
+                    <field name="budget_type" />
+                    <field name="prevision" sum="Total Prévision" />
+                    <field name="realisation" sum="Total Réalisation" />
+                    <field name="execution_rate" widget="progressbar" />
+                    <field name="publication_date" optional="hide" />
+
+
+                </list>
+            </field>
+        </record>
+
+        <!-- ==================== FORM VIEW ==================== -->
+        <record id="view_commune_budget_form" model="ir.ui.view">
+            <field name="name">commune.budget.form</field>
+            <field name="model">commune.budget</field>
+            <field name="arch" type="xml">
+                <form string="Budget Communal">
+                    <header>
+                        <button name="action_publish" string="Publier" type="object"
+                            class="btn-primary" invisible="published == True" />
+                        <button name="action_unpublish" string="Dépublier" type="object"
+                            class="btn-secondary" invisible="published == False" />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" />
+                            <h1>
+                                <field name="name" />
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="year" />
+                                <field name="budget_type" />
+                                <field name="currency_id" groups="base.group_multi_currency" />
+                            </group>
+                            <group>
+                                <field name="publication_date" readonly="1" />
+                                <field name="published" widget="boolean_toggle" />
+                            </group>
+                        </group>
+                        <group>
+                            <field name="prevision" />
+                            <field name="realisation" />
+                            <field name="execution_rate" widget="progressbar" />
+                        </group>
+                        <group>
+                            <field name="attachment_ids" widget="many2many_binary" />
+                        </group>
+                    </sheet>
+                    <chatter />
+                </form>
+            </field>
+        </record>
+
+
+        <!-- ==================== GRAPH VIEW ==================== -->
+        <record id="view_commune_budget_graph" model="ir.ui.view">
+            <field name="name">commune.budget.graph</field>
+            <field name="model">commune.budget</field>
+            <field name="arch" type="xml">
+                <graph string="Exécution Budgétaire" type="bar" sample="1">
+                    <field name="year" type="row" />
+                    <field name="budget_type" type="col" />
+                    <field name="prevision" type="measure" />
+                    <field name="realisation" type="measure" />
+                </graph>
+            </field>
+        </record>
+
+        <!-- ==================== PIVOT VIEW ==================== -->
+        <record id="view_commune_budget_pivot" model="ir.ui.view">
+            <field name="name">commune.budget.pivot</field>
+            <field name="model">commune.budget</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse Budgétaire" sample="1">
+                    <field name="year" type="row" />
+                    <field name="budget_type" type="col" />
+                    <field name="prevision" type="measure" />
+                    <field name="realisation" type="measure" />
+                    <field name="execution_rate" type="measure" />
+                </pivot>
+            </field>
+        </record>
+
+    </data>
+</odoo>

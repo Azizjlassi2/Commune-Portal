@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="module_category_commune_portal" model="ir.module.category">
+            <field name="name">Portail Commune</field>
+            <field name="description">Accès au Portail et Backoffice Commune</field>
+            <field name="sequence">10</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="seq_commune_complaint" model="ir.sequence">
+            <field name="name">Complaint Sequence</field>
+            <field name="code">commune.complaint</field>
+            <field name="prefix">CMP/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+        </record>
+        <record id="seq_commune_authorization" model="ir.sequence">
+            <field name="name">Authorization Sequence</field>
+            <field name="code">commune.authorization</field>
+            <field name="prefix">AUT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+        </record>
+
+
+    </data>
+</odoo>

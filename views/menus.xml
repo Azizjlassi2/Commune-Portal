@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ==================== MENU RACINE ==================== -->
+        <menuitem id="menu_commune_portal_root"
+            name="Portail Commune"
+            sequence="50"
+        />
+
+        <!-- ==================== MENU E-SERVICES ==================== -->
+        <menuitem id="menu_commune_eservices"
+            name="E-Services"
+            parent="menu_commune_portal_root"
+            sequence="10" />
+
+        <menuitem id="menu_commune_complaint"
+            name="Plaintes &amp; Réclamations"
+            parent="menu_commune_eservices"
+            action="action_commune_complaint"
+            sequence="10" />
+
+        <menuitem id="menu_commune_authorization"
+            name="Autorisations de Bâtir"
+            parent="menu_commune_eservices"
+            action="action_commune_authorization"
+            sequence="20" />
+
+        <!--  action="action_commune_reservation" -->
+        <menuitem id="menu_commune_reservation"
+            name="Réservations"
+            parent="menu_commune_eservices"
+            sequence="30" />
+
+        <!--   action="action_commune_information_request" -->
+        <menuitem id="menu_commune_information_request"
+            name="Accès à l'Information"
+            parent="menu_commune_eservices"
+            sequence="40" />
+
+        <!-- ==================== MENU GOUVERNANCE ==================== -->
+        <menuitem id="menu_commune_governance"
+            name="Gouvernance Locale"
+            parent="menu_commune_portal_root"
+            sequence="20" />
+
+        <!--     action="action_commune_council_meeting" -->
+        <menuitem id="menu_commune_council_meeting"
+            name="Conseil Municipal"
+            parent="menu_commune_governance"
+            sequence="10" />
+
+        <!--       action="action_commune_consultation" -->
+        <menuitem id="menu_commune_consultation"
+            name="Consultations Publiques"
+            parent="menu_commune_governance"
+            sequence="20" />
+
+        <!--      action="action_commune_consultation_participation" -->
+        <menuitem id="menu_commune_consultation_participation"
+            name="Participations"
+            parent="menu_commune_governance"
+            sequence="30" />
+
+        <!-- ==================== MENU TRANSPARENCE ==================== -->
+        <menuitem id="menu_commune_transparency"
+            name="Transparence &amp; Budgets"
+            parent="menu_commune_portal_root"
+            sequence="30" />
+
+        <menuitem id="menu_commune_budget"
+            name="Budgets Communaux"
+            parent="menu_commune_transparency"
+            action="action_commune_budget"
+            sequence="10" />
+
+        <!--     action="action_commune_public_data" -->
+        <menuitem id="menu_commune_public_data"
+            name="Données Publiques (API)"
+            parent="menu_commune_transparency"
+            sequence="20" />
+
+        <!-- ==================== MENU CONTENU ==================== -->
+        <menuitem id="menu_commune_content"
+            name="Contenu &amp; Publications"
+            parent="menu_commune_portal_root"
+            sequence="40" />
+
+        <menuitem id="menu_commune_news"
+            name="Actualités"
+            parent="menu_commune_content"
+            action="action_commune_news"
+            sequence="10" />
+
+        <!--     action="action_commune_news_tag" -->
+        <menuitem id="menu_commune_news_tag"
+            name="Tags Actualités"
+            parent="menu_commune_content"
+            sequence="20" />
+
+        <!--   action="action_commune_event" -->
+        <menuitem id="menu_commune_event"
+            name="Événements"
+            parent="menu_commune_content"
+            sequence="30" />
+
+        <!-- ==================== MENU ORGANISATION ==================== -->
+        <menuitem id="menu_commune_organization"
+            name="Organisation"
+            parent="menu_commune_portal_root"
+            sequence="50" />
+
+        <!--      action="action_commune_organization" -->
+        <menuitem id="menu_commune_org_structure"
+            name="Organigramme"
+            parent="menu_commune_organization"
+            sequence="10" />
+
+        <!--     action="action_commune_contact" -->
+        <menuitem id="menu_commune_contact"
+            name="Contacts &amp; Annuaires"
+            parent="menu_commune_organization"
+            sequence="20" />
+
+        <!--      action="action_commune_association" -->
+        <menuitem id="menu_commune_association"
+            name="Associations"
+            parent="menu_commune_organization"
+            sequence="30" />
+
+        <!--      action="action_commune_association_request" -->
+        <menuitem id="menu_commune_association_request"
+            name="Demandes Associations"
+            parent="menu_commune_organization"
+            sequence="40" />
+
+        <!-- ==================== MENU CONFIGURATION ==================== -->
+        <menuitem id="menu_commune_configuration"
+            name="Configuration"
+            parent="menu_commune_portal_root"
+            sequence="100"
+            groups="group_admin_portail,group_admin_systeme" />
+
+        <!--       action="action_commune_settings" -->
+        <menuitem id="menu_commune_settings"
+            name="Paramètres"
+            parent="menu_commune_configuration"
+            sequence="10" />
+
+    </data>
+</odoo>

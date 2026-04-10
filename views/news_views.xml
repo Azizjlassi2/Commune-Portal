@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ==================== SEARCH VIEW ==================== -->
+        <record id="view_commune_news_search" model="ir.ui.view">
+            <field name="name">commune.news.search</field>
+            <field name="model">commune.news</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher une actualité">
+                    <field name="name" />
+                    <field name="author_id" />
+                    <field name="category" />
+                    <field name="tag_ids" />
+                    <filter string="Publiées" name="published"
+                        domain="[('published', '=', True), ('state', '=', 'published')]" />
+                    <filter string="Brouillons" name="draft"
+                        domain="[('state', '=', 'draft')]" />
+                    <filter string="Archivées" name="archived"
+                        domain="[('state', '=', 'archived')]" />
+
+                    <filter string="Catégorie" name="group_category"
+                        context="{'group_by': 'category'}" />
+                    <filter string="Auteur" name="group_author"
+                        context="{'group_by': 'author_id'}" />
+                    <filter string="Date" name="group_date"
+                        context="{'group_by': 'publish_date:month'}" />
+
+                </search>
+            </field>
+        </record>
+
+        <!-- ==================== ACTION ==================== -->
+        <record id="action_commune_news" model="ir.actions.act_window">
+            <field name="name">Actualités</field>
+            <field name="res_model">commune.news</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_commune_news_search" />
+        </record>
+
+        <!-- ==================== LIST VIEW ==================== -->
+        <record id="view_commune_news_list" model="ir.ui.view">
+            <field name="name">commune.news.list</field>
+            <field name="model">commune.news</field>
+            <field name="arch" type="xml">
+                <list string="Actualités" sample="1">
+                    <field name="name" />
+                    <field name="category" optional="hide" />
+                    <field name="author_id" optional="hide" />
+                    <field name="publish_date" optional="hide" />
+                    <field name="view_count" optional="show" />
+                    <field name="share_count" optional="show" />
+                    <field name="state" widget="badge"
+                        decoration-info="state=='draft'"
+                        decoration-success="state=='published'"
+                        decoration-warning="state=='archived'" />
+                    <field name="published" widget="boolean_toggle" />
+                    <field name="create_date" optional="hide" />
+                </list>
+            </field>
+        </record>
+
+        <!-- ==================== FORM VIEW ==================== -->
+        <record id="view_commune_news_form" model="ir.ui.view">
+            <field name="name">commune.news.form</field>
+            <field name="model">commune.news</field>
+            <field name="arch" type="xml">
+                <form string="Actualité">
+                    <header>
+                        <button name="action_publish" string="Publier" type="object"
+                            class="btn-primary" invisible="state == 'published'" />
+                        <button name="action_draft" string="Brouillon" type="object"
+                            class="btn-secondary" invisible="state != 'published'" />
+                        <button name="action_archive" string="Archiver" type="object"
+                            class="btn-warning" invisible="state == 'archived'" />
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="draft,published" />
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                        </div>
+                        <field name="image" widget="image" class="oe_avatar" />
+                        <div class="oe_title">
+                            <label for="name" />
+                            <h1>
+                                <field name="name" />
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="category" />
+                                <field name="author_id" readonly="1" />
+                                <field name="publish_date" readonly="1" />
+                            </group>
+                            <group>
+                                <field name="view_count" />
+                                <field name="share_count" />
+                                <field name="published" widget="boolean_toggle" />
+                            </group>
+                        </group>
+                        <group>
+                            <field name="content" />
+                        </group>
+                        <group>
+                            <field name="tag_ids" widget="many2many_tags" />
+                        </group>
+                        <group>
+                            <field name="attachment_ids" widget="many2many_binary" />
+                        </group>
+                    </sheet>
+                    <chatter />
+                </form>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>
